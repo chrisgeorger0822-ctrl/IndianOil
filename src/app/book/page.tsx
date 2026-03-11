@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Check, ChevronRight, Package, MapPin, CreditCard, Flame } from 'lucide-react';
+import { Check, ChevronRight, Package, MapPin, CreditCard, Flame, Info, AlertTriangle } from 'lucide-react';
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -16,6 +16,7 @@ const STEPS = [
 
 export default function BookPage() {
   const [step, setStep] = useState(1);
+  const [selectedType, setSelectedType] = useState('14.2kg');
   const [loading, setLoading] = useState(false);
 
   const nextStep = () => {
@@ -23,134 +24,187 @@ export default function BookPage() {
     setTimeout(() => {
       setStep(s => s + 1);
       setLoading(false);
-    }, 600);
+    }, 800);
   };
 
   return (
-    <div className="container mx-auto px-4 py-12 max-w-4xl space-y-12">
-      <div className="text-center space-y-4">
-        <h1 className="text-4xl font-bold">Book Your Cylinder</h1>
-        <p className="text-steel">Quick 3-step process to get your energy delivered.</p>
-      </div>
-
-      {/* Stepper */}
-      <div className="flex items-center justify-between max-w-lg mx-auto relative px-4">
-        <div className="absolute top-1/2 left-0 w-full h-0.5 bg-white/5 -translate-y-1/2 -z-10" />
-        {STEPS.map((s, idx) => (
-          <div key={s.id} className="flex flex-col items-center gap-2">
-            <div className={`w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all ${
-              step >= s.id ? 'bg-primary border-primary text-white' : 'bg-background border-white/10 text-steel'
-            }`}>
-              {step > s.id ? <Check className="w-5 h-5" /> : <s.icon className="w-5 h-5" />}
-            </div>
-            <span className={`text-xs font-bold uppercase tracking-wider ${
-              step >= s.id ? 'text-primary' : 'text-steel'
-            }`}>{s.name}</span>
+    <div className="container mx-auto px-4 py-16 max-w-5xl">
+      <div className="flex flex-col lg:flex-row gap-12">
+        
+        {/* Main Booking Flow */}
+        <div className="flex-1 space-y-10">
+          <div className="space-y-2">
+            <h1 className="text-4xl font-bold tracking-tighter">Reserve a Refill</h1>
+            <p className="text-muted-foreground">Complete your booking in less than 60 seconds.</p>
           </div>
-        ))}
-      </div>
 
-      <div className="min-h-[400px]">
-        {step === 1 && (
-          <Card className="bg-card border-white/5">
-            <CardContent className="p-8 space-y-8">
-              <h2 className="text-2xl font-bold">Select Cylinder Type</h2>
-              <RadioGroup defaultValue="14.2kg" className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {[
-                  { id: '5kg', label: '5 kg Small', price: '₹350.25' },
-                  { id: '14.2kg', label: '14.2 kg Domestic', price: '₹950.50' },
-                  { id: '19kg', label: '19 kg Commercial', price: '₹1,900.75' },
-                ].map((type) => (
-                  <Label
-                    key={type.id}
-                    htmlFor={type.id}
-                    className="cursor-pointer"
-                  >
-                    <RadioGroupItem value={type.id} id={type.id} className="sr-only" />
-                    <div className={`p-6 rounded-2xl border-2 transition-all space-y-4 text-center hover:border-primary/50 ${
-                      // This is a mock selection logic for UI
-                      type.id === '14.2kg' ? 'border-primary bg-primary/5' : 'border-white/5 bg-background'
-                    }`}>
-                      <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
-                        <Flame className="w-8 h-8 text-primary" />
+          {/* Custom Stepper */}
+          <div className="flex items-center gap-4">
+            {STEPS.map((s, idx) => (
+              <div key={s.id} className="flex items-center gap-4 flex-1 last:flex-none">
+                <div className={`flex items-center gap-2 px-4 py-2 rounded-full border transition-all ${
+                  step === s.id ? 'bg-primary/10 border-primary text-primary' : 
+                  step > s.id ? 'bg-success/10 border-success text-success' : 'bg-white/5 border-white/10 text-muted-foreground'
+                }`}>
+                  <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                    step >= s.id ? 'bg-current text-white' : 'bg-muted text-muted-foreground'
+                  }`}>
+                    {step > s.id ? <Check className="w-3 h-3" /> : s.id}
+                  </div>
+                  <span className="text-xs font-bold uppercase tracking-widest hidden sm:inline">{s.name}</span>
+                </div>
+                {idx < STEPS.length - 1 && (
+                  <div className="h-px bg-white/10 flex-1" />
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="min-h-[500px]">
+            {step === 1 && (
+              <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {[
+                    { id: '5kg', label: 'Small Refill', weight: '5 kg', price: '₹350.25', icon: '🔥' },
+                    { id: '14.2kg', label: 'Domestic Gas', weight: '14.2 kg', price: '₹950.50', icon: '🏠' },
+                    { id: '19kg', label: 'Commercial', weight: '19 kg', price: '₹1,900.75', icon: '🏢' },
+                  ].map((type) => (
+                    <div
+                      key={type.id}
+                      onClick={() => setSelectedType(type.id)}
+                      className={`relative p-8 rounded-[32px] border-2 cursor-pointer transition-all duration-300 group ${
+                        selectedType === type.id 
+                          ? 'border-primary bg-primary/5 shadow-2xl shadow-primary/10' 
+                          : 'border-white/5 bg-card/40 hover:border-white/20'
+                      }`}
+                    >
+                      <div className="text-4xl mb-6 group-hover:scale-110 transition-transform">{type.icon}</div>
+                      <div className="space-y-1">
+                        <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">{type.weight}</p>
+                        <h3 className="text-xl font-bold">{type.label}</h3>
                       </div>
-                      <div>
-                        <p className="font-bold text-lg text-white">{type.label}</p>
-                        <p className="text-2xl font-code text-primary">{type.price}</p>
+                      <div className="mt-8 pt-6 border-t border-white/5">
+                        <p className="text-2xl font-code font-bold text-white">{type.price}</p>
+                      </div>
+                      {selectedType === type.id && (
+                        <div className="absolute top-4 right-4 w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                          <Check className="w-4 h-4 text-white" />
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                
+                <div className="p-6 rounded-2xl bg-white/5 border border-white/5 flex gap-4">
+                  <Info className="w-5 h-5 text-primary shrink-0" />
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Domestic cylinders (14.2kg) are subject to subsidy verification. Please ensure your Aadhaar is linked to your consumer ID.
+                  </p>
+                </div>
+
+                <div className="flex justify-end pt-4">
+                  <Button onClick={nextStep} disabled={loading} className="bg-primary hover:bg-primary/90 h-14 px-10 rounded-2xl text-base font-bold shadow-xl">
+                    {loading ? 'Processing...' : 'Delivery Details'} <ChevronRight className="ml-2 w-5 h-5" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {step === 2 && (
+              <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <Card className="bg-card/40 border-white/5 rounded-[32px] overflow-hidden">
+                  <CardContent className="p-10 space-y-8">
+                    <div className="grid md:grid-cols-2 gap-8">
+                      <div className="space-y-3">
+                        <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Consumer Number</Label>
+                        <Input placeholder="17-digit ID" className="h-12 bg-background/50 border-white/10 rounded-xl focus:ring-primary" />
+                      </div>
+                      <div className="space-y-3">
+                        <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Mobile Number</Label>
+                        <Input placeholder="+91 XXXX XXX XXX" className="h-12 bg-background/50 border-white/10 rounded-xl" />
+                      </div>
+                      <div className="md:col-span-2 space-y-3">
+                        <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Detailed Address</Label>
+                        <textarea className="w-full min-h-[100px] bg-background/50 border border-white/10 rounded-xl p-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Flat/House No, Building Name, Landmark..." />
                       </div>
                     </div>
-                  </Label>
-                ))}
-              </RadioGroup>
-              <div className="flex justify-end pt-4">
-                <Button onClick={nextStep} className="bg-primary hover:bg-secondary h-12 px-8">
-                  Continue to Address <ChevronRight className="ml-2 w-4 h-4" />
-                </Button>
+                  </CardContent>
+                </Card>
+                
+                <div className="flex justify-between items-center pt-4">
+                  <Button variant="ghost" onClick={() => setStep(1)} className="text-muted-foreground hover:text-white">
+                    Modify Selection
+                  </Button>
+                  <Button onClick={nextStep} disabled={loading} className="bg-primary hover:bg-primary/90 h-14 px-10 rounded-2xl text-base font-bold shadow-xl">
+                    Proceed to Payment <ChevronRight className="ml-2 w-5 h-5" />
+                  </Button>
+                </div>
               </div>
-            </CardContent>
-          </Card>
-        )}
+            )}
 
-        {step === 2 && (
-          <Card className="bg-card border-white/5">
-            <CardContent className="p-8 space-y-8">
-              <h2 className="text-2xl font-bold">Delivery Details</h2>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <Label>Consumer Number</Label>
-                  <Input placeholder="Enter your 17-digit number" className="bg-background border-white/5" />
+            {step === 3 && (
+              <div className="text-center space-y-8 py-12 animate-in fade-in zoom-in-95 duration-500">
+                <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 ring-1 ring-primary/20">
+                  <CreditCard className="w-10 h-10 text-primary" />
                 </div>
                 <div className="space-y-2">
-                  <Label>Phone Number</Label>
-                  <Input placeholder="+91 XXXX XXX XXX" className="bg-background border-white/5" />
+                  <h2 className="text-4xl font-bold tracking-tighter">Confirm & Pay</h2>
+                  <p className="text-muted-foreground max-w-sm mx-auto">
+                    Secure transaction powered by Razorpay. Choose your preferred method.
+                  </p>
                 </div>
-                <div className="md:col-span-2 space-y-2">
-                  <Label>Delivery Address</Label>
-                  <Input placeholder="Search location or enter manually" className="bg-background border-white/5" />
-                </div>
-                <div className="space-y-2">
-                  <Label>Preferred Slot</Label>
-                  <RadioGroup defaultValue="morning" className="flex gap-4">
-                    <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="morning" id="morning" />
-                      <Label htmlFor="morning">Morning</Label>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="afternoon" id="afternoon" />
-                      <Label htmlFor="afternoon">Afternoon</Label>
-                    </div>
-                  </RadioGroup>
+                
+                <div className="flex flex-col gap-3 max-w-xs mx-auto pt-6">
+                  <Button className="bg-white text-black hover:bg-white/90 h-14 rounded-2xl font-bold text-base">
+                    Pay via UPI (PhonePe/GPay)
+                  </Button>
+                  <Button variant="outline" className="h-14 rounded-2xl font-bold border-white/10">
+                    Debit / Credit Card
+                  </Button>
+                  <Button variant="ghost" onClick={() => setStep(2)} className="text-muted-foreground">
+                    Edit Details
+                  </Button>
                 </div>
               </div>
-              <div className="flex justify-between pt-4">
-                <Button variant="ghost" onClick={() => setStep(1)} className="text-steel hover:text-white">Back</Button>
-                <Button onClick={nextStep} className="bg-primary hover:bg-secondary h-12 px-8">
-                  Proceed to Payment <ChevronRight className="ml-2 w-4 h-4" />
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        )}
+            )}
+          </div>
+        </div>
 
-        {step === 3 && (
-          <Card className="bg-card border-white/5">
-            <CardContent className="p-12 text-center space-y-8">
-              <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <CreditCard className="w-10 h-10 text-primary" />
+        {/* Order Summary Sidebar */}
+        <aside className="w-full lg:w-[360px] space-y-6">
+          <Card className="bg-card/40 border-white/5 rounded-[32px] overflow-hidden sticky top-24">
+            <CardContent className="p-8 space-y-6">
+              <h4 className="font-bold text-lg">Order Summary</h4>
+              <div className="space-y-4">
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Product</span>
+                  <span className="font-bold text-white">{selectedType} Refill</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Delivery</span>
+                  <span className="text-success font-bold">Priority</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">GST (5%)</span>
+                  <span className="font-bold text-white">₹45.25</span>
+                </div>
+                <div className="h-px bg-white/5 my-2" />
+                <div className="flex justify-between items-end">
+                  <span className="text-muted-foreground font-bold uppercase text-[10px] tracking-widest">Grand Total</span>
+                  <span className="text-3xl font-code font-bold text-primary">₹995.75</span>
+                </div>
               </div>
-              <h2 className="text-3xl font-bold">Complete Payment</h2>
-              <p className="text-steel max-w-sm mx-auto">
-                Securely pay ₹950.50 using UPI, Cards, or Net Banking.
-              </p>
-              <div className="flex flex-col gap-4 max-w-xs mx-auto">
-                <Button className="bg-[#1D212F] border border-white/10 text-white h-14 hover:bg-white/5">
-                   Pay via Razorpay
-                </Button>
-                <Button variant="link" onClick={() => setStep(2)} className="text-steel">Edit Details</Button>
+
+              <div className="p-4 rounded-2xl bg-destructive/10 border border-destructive/20 flex gap-3">
+                <AlertTriangle className="w-4 h-4 text-destructive shrink-0" />
+                <p className="text-[10px] text-destructive leading-relaxed uppercase font-bold tracking-wider">
+                  Important: Check for safety seal at time of delivery. Do not accept if broken.
+                </p>
               </div>
             </CardContent>
           </Card>
-        )}
+        </aside>
+
       </div>
     </div>
   );

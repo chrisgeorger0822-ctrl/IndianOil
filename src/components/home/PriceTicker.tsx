@@ -20,27 +20,29 @@ export function PriceTicker() {
     setMounted(true);
   }, []);
 
-  if (!mounted) return <div className="h-10 bg-card border-b border-white/5" />;
+  if (!mounted) return <div className="h-12 bg-card border-b border-white/5" />;
 
   return (
-    <div className="w-full bg-card border-b border-white/5 overflow-hidden h-10 flex items-center relative z-20">
-      <div className="bg-primary px-4 h-full flex items-center z-10 shrink-0 font-bold text-white text-xs uppercase tracking-widest border-r border-white/10">
-        Live Prices (14.2 kg)
+    <div className="w-full bg-card border-b border-white/5 overflow-hidden h-12 flex items-center relative z-20 group">
+      <div className="bg-primary px-6 h-full flex items-center z-10 shrink-0 font-bold text-white text-[10px] uppercase tracking-[0.2em] border-r border-white/10 shadow-[4px_0_15px_rgba(0,0,0,0.5)]">
+        Live Index (14.2kg)
       </div>
-      <div className="flex animate-ticker whitespace-nowrap items-center hover:pause">
+      <div className="flex animate-ticker whitespace-nowrap items-center">
         {[...MOCK_PRICES, ...MOCK_PRICES].map((item, idx) => (
-          <div key={idx} className="flex items-center gap-2 px-8 border-r border-white/5 last:border-0">
-            <span className="font-bold text-white text-sm">{item.city}</span>
-            <span className="font-code text-sm text-steel">₹{item.price}</span>
-            <span className={`text-xs font-bold ${
-              item.trend === 'up' ? 'text-destructive' : 
-              item.trend === 'down' ? 'text-success' : 'text-steel'
+          <div key={idx} className="flex items-center gap-3 px-10 border-r border-white/5 last:border-0 group-hover:bg-white/[0.02] transition-colors h-full">
+            <span className="font-bold text-white text-xs uppercase tracking-widest">{item.city}</span>
+            <span className="font-code text-sm text-white/80 font-bold">₹{item.price}</span>
+            <span className={`flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${
+              item.trend === 'up' ? 'text-destructive bg-destructive/10' : 
+              item.trend === 'down' ? 'text-success bg-success/10' : 'text-muted-foreground bg-white/5'
             }`}>
-              {item.change !== '0.00' ? (item.trend === 'up' ? '▲' : '▼') : ''} {item.change}
+              {item.change !== '0.00' ? (item.trend === 'up' ? '▲' : '▼') : '•'} {item.change}
             </span>
           </div>
         ))}
       </div>
+      {/* Visual Fade effect at ends */}
+      <div className="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-card to-transparent pointer-events-none z-10" />
     </div>
   );
 }

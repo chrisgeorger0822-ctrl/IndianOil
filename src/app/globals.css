@@ -4,33 +4,28 @@
 
 @layer base {
   :root {
-    --background: 229 35% 16%;
-    --foreground: 225 30% 74%;
-    --card: 229 27% 22%;
-    --card-foreground: 225 30% 74%;
-    --popover: 229 35% 16%;
-    --popover-foreground: 225 30% 74%;
+    --background: 226 42% 9%;
+    --foreground: 210 20% 98%;
+    --card: 226 35% 13%;
+    --card-foreground: 210 20% 98%;
+    --popover: 226 42% 9%;
+    --popover-foreground: 210 20% 98%;
     --primary: 18 100% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 18 100% 62%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 229 20% 30%;
-    --muted-foreground: 225 20% 52%;
+    --secondary: 226 35% 18%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 226 20% 20%;
+    --muted-foreground: 215 20% 65%;
     --accent: 18 100% 50%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 229 20% 30%;
-    --input: 229 20% 30%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 226 25% 18%;
+    --input: 226 25% 18%;
     --ring: 18 100% 50%;
-    --success: 162 100% 38%;
+    --success: 162 100% 45%;
     --warning: 42 100% 50%;
-    --chart-1: 18 100% 50%;
-    --chart-2: 229 35% 16%;
-    --chart-3: 162 100% 38%;
-    --chart-4: 42 100% 50%;
-    --chart-5: 225 30% 74%;
-    --radius: 0.5rem;
+    --radius: 1rem;
   }
 }
 
@@ -39,7 +34,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased;
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary/30;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-headline font-bold tracking-tight text-white;
@@ -47,14 +42,36 @@
 }
 
 @keyframes ticker {
-  0% { transform: translateX(100%); }
-  100% { transform: translateX(-100%); }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .animate-ticker {
-  animation: ticker 30s linear infinite;
+  animation: ticker 40s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+.glass-panel {
+  @apply bg-card/50 backdrop-blur-xl border border-white/5;
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-white/60;
 }
 
 .price-mono {
-  @apply font-code tabular-nums;
+  @apply font-code tabular-nums tracking-tighter;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
 }

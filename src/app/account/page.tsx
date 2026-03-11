@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Package, Clock, ShieldCheck, CreditCard, ChevronRight, Check, MapPin, Download, AlertCircle } from 'lucide-react';
+import { Package, ShieldCheck, Check, MapPin, Download, AlertCircle } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 
 const RECENT_ORDERS = [
@@ -13,84 +13,84 @@ const RECENT_ORDERS = [
 
 export default function AccountPage() {
   return (
-    <div className="container mx-auto px-4 py-16 space-y-12">
-      <div className="flex flex-col md:flex-row justify-between items-start gap-8">
+    <div className="container mx-auto px-4 py-20 space-y-16">
+      <div className="flex flex-col md:flex-row justify-between items-start gap-10">
         <div className="space-y-4">
-          <h1 className="text-5xl font-extrabold tracking-tighter">Dashboard</h1>
-          <div className="flex items-center gap-3">
-            <p className="text-muted-foreground font-medium">Consumer ID: <span className="text-white font-code">177266100234</span></p>
-            <div className="w-1 h-1 bg-white/20 rounded-full" />
-            <p className="text-muted-foreground">Mumbai West</p>
+          <h1 className="text-6xl font-extrabold tracking-tighter text-foreground">Elite Dashboard</h1>
+          <div className="flex items-center gap-4">
+            <p className="text-muted-foreground font-bold">Luxe ID: <span className="text-foreground font-code">177266100234</span></p>
+            <div className="w-1.5 h-1.5 bg-primary rounded-full" />
+            <p className="text-muted-foreground font-bold">Mumbai Metropolitan</p>
           </div>
         </div>
-        <div className="flex gap-3">
-          <Button variant="outline" className="border-white/10 rounded-2xl h-12 px-6 hover:bg-white/5">Settings</Button>
-          <Button className="bg-primary hover:bg-primary/90 rounded-2xl h-12 px-8 font-bold shadow-lg shadow-primary/20">Book Refill</Button>
+        <div className="flex gap-4">
+          <Button variant="outline" className="border-border rounded-2xl h-14 px-8 font-bold text-lg hover:bg-muted">Preferences</Button>
+          <Button className="bg-primary hover:bg-primary/90 rounded-2xl h-14 px-10 font-extrabold text-lg shadow-2xl shadow-primary/30">Priority Refill</Button>
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-3 gap-8">
+      <div className="grid lg:grid-cols-3 gap-10">
         {/* Active Tracking */}
-        <Card className="lg:col-span-2 bg-card/40 border-white/5 rounded-[32px] overflow-hidden">
-          <CardHeader className="bg-white/5 px-10 py-8 border-b border-white/5">
-            <CardTitle className="flex items-center gap-3 text-xl">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                <Package className="w-5 h-5 text-primary" />
+        <Card className="lg:col-span-2 luxury-card overflow-hidden">
+          <CardHeader className="bg-muted/30 px-12 py-10 border-b border-border">
+            <CardTitle className="flex items-center gap-4 text-2xl font-extrabold">
+              <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center">
+                <Package className="w-6 h-6 text-primary" />
               </div>
-              Order Tracking
+              Consignment Tracking
             </CardTitle>
           </CardHeader>
-          <CardContent className="p-10">
-            <div className="grid md:grid-cols-2 gap-16 items-start">
-              <div className="space-y-10">
-                <div className="space-y-2">
-                  <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">Status: Out for Delivery</p>
-                  <p className="text-4xl font-extrabold tracking-tight">Today, 11:30 AM</p>
+          <CardContent className="p-12">
+            <div className="grid md:grid-cols-2 gap-20 items-start">
+              <div className="space-y-12">
+                <div className="space-y-3">
+                  <p className="text-xs text-primary font-black uppercase tracking-[0.3em]">Status: In Transit</p>
+                  <p className="text-5xl font-extrabold tracking-tight text-foreground">Today, 11:30 AM</p>
                 </div>
                 {/* Custom Vertical Stepper */}
-                <div className="relative space-y-10 pl-2">
-                  <div className="absolute left-[15px] top-2 h-[calc(100%-16px)] w-0.5 bg-white/5" />
+                <div className="relative space-y-12 pl-3">
+                  <div className="absolute left-[19px] top-2 h-[calc(100%-20px)] w-0.5 bg-border" />
                   {[
                     { label: 'Booking Confirmed', time: 'Yesterday, 8:42 PM', done: true },
-                    { label: 'Cylinder Dispatched', time: 'Today, 9:15 AM', done: true },
-                    { label: 'Delivery in Progress', time: 'Active Now', current: true },
+                    { label: 'Inventory Dispatched', time: 'Today, 9:15 AM', done: true },
+                    { label: 'Concierge Arriving', time: 'Active Now', current: true },
                   ].map((s, idx) => (
-                    <div key={idx} className="flex items-start gap-6 relative">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center border-2 z-10 transition-colors ${
-                        s.done ? 'bg-success border-success text-white' : 
-                        s.current ? 'bg-primary border-primary text-white animate-pulse' : 'bg-background border-white/10 text-muted-foreground'
+                    <div key={idx} className="flex items-start gap-8 relative">
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center border-2 z-10 transition-all ${
+                        s.done ? 'bg-success border-success text-white shadow-lg shadow-success/20' : 
+                        s.current ? 'bg-primary border-primary text-white animate-pulse shadow-lg shadow-primary/20' : 'bg-white border-border text-muted-foreground'
                       }`}>
-                        {s.done ? <Check className="w-4 h-4" /> : idx + 1}
+                        {s.done ? <Check className="w-5 h-5" /> : idx + 1}
                       </div>
-                      <div className="space-y-1">
-                        <p className={`font-bold ${s.done || s.current ? 'text-white' : 'text-muted-foreground'}`}>{s.label}</p>
-                        <p className="text-xs text-muted-foreground font-medium">{s.time}</p>
+                      <div className="space-y-2">
+                        <p className={`text-lg font-extrabold ${s.done || s.current ? 'text-foreground' : 'text-muted-foreground'}`}>{s.label}</p>
+                        <p className="text-sm text-muted-foreground font-bold tracking-tight">{s.time}</p>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
               
-              <div className="space-y-6">
-                <div className="aspect-square rounded-[32px] bg-background/50 border border-white/5 relative overflow-hidden flex items-center justify-center">
-                  <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
-                  <div className="text-center p-8 space-y-4 relative z-10">
-                    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <MapPin className="w-8 h-8 text-primary animate-bounce" />
+              <div className="space-y-8">
+                <div className="aspect-square rounded-[48px] bg-muted/50 border-2 border-border relative overflow-hidden flex items-center justify-center group shadow-inner">
+                  <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#000000_1.5px,transparent_1.5px)] [background-size:24px_24px]"></div>
+                  <div className="text-center p-12 space-y-6 relative z-10">
+                    <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 ring-8 ring-primary/5">
+                      <MapPin className="w-10 h-10 text-primary animate-bounce" />
                     </div>
-                    <p className="font-bold">Live Map Tracking</p>
-                    <p className="text-xs text-muted-foreground leading-relaxed">Your delivery partner <span className="text-white font-bold">Rahul S.</span> is 1.2km away from your location.</p>
+                    <p className="font-black text-2xl tracking-tight">Live Precision Map</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed font-medium">Your dedicated partner <span className="text-foreground font-black">Rahul S.</span> is 1.2km from your estate.</p>
                   </div>
                 </div>
-                <div className="p-5 rounded-2xl bg-white/5 border border-white/5 flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-card border border-white/10" />
+                <div className="p-6 rounded-3xl bg-muted/50 border-2 border-border flex items-center justify-between shadow-sm">
+                  <div className="flex items-center gap-5">
+                    <div className="w-14 h-14 rounded-2xl bg-white border border-border shadow-sm" />
                     <div>
-                      <p className="text-sm font-bold">Contact Partner</p>
-                      <p className="text-xs text-muted-foreground">+91 98XXX XXX21</p>
+                      <p className="text-base font-black">Direct Contact</p>
+                      <p className="text-sm text-muted-foreground font-bold tracking-tight">+91 98XXX XXX21</p>
                     </div>
                   </div>
-                  <Button variant="outline" size="sm" className="rounded-xl h-9 border-white/10">Call</Button>
+                  <Button variant="outline" size="lg" className="rounded-2xl h-12 border-border font-black text-sm">Call Now</Button>
                 </div>
               </div>
             </div>
@@ -98,83 +98,83 @@ export default function AccountPage() {
         </Card>
 
         {/* Subsidy Info */}
-        <div className="space-y-8 h-fit">
-          <Card className="bg-card/40 border-white/5 rounded-[32px] overflow-hidden">
-            <CardHeader className="p-8 pb-4">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-success" />
-                Subsidy Wallet
+        <div className="space-y-10 h-fit">
+          <Card className="luxury-card overflow-hidden">
+            <CardHeader className="p-10 pb-6">
+              <CardTitle className="text-xl font-extrabold flex items-center gap-3">
+                <ShieldCheck className="w-6 h-6 text-success" />
+                Benefit Wallet
               </CardTitle>
             </CardHeader>
-            <CardContent className="p-8 pt-0 space-y-6">
-              <div className="p-6 rounded-2xl bg-background/50 border border-white/5 space-y-2">
-                <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Last Credit Amount</p>
-                <p className="text-3xl font-code font-bold text-success">₹42.00</p>
-                <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
-                  <Check className="w-3 h-3" /> Credited to HDFC ****2344
+            <CardContent className="p-10 pt-0 space-y-8">
+              <div className="p-8 rounded-[32px] bg-muted/30 border-2 border-border space-y-3">
+                <p className="text-[10px] text-muted-foreground font-black uppercase tracking-[0.3em]">Last Disbursement</p>
+                <p className="text-4xl font-code font-black text-success">₹42.00</p>
+                <div className="flex items-center gap-2 text-xs text-muted-foreground font-bold">
+                  <Check className="w-4 h-4" /> Settled to HDFC ****2344
                 </div>
               </div>
-              <div className="space-y-3">
-                <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Status</span>
-                  <span className="text-success font-bold">Active</span>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center text-sm font-bold">
+                  <span className="text-muted-foreground">Account Status</span>
+                  <span className="text-success font-black uppercase tracking-wider text-[10px]">Verified Elite</span>
                 </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Aadhaar Linked</span>
-                  <span className="text-white font-bold">Verified</span>
+                <div className="flex justify-between items-center text-sm font-bold">
+                  <span className="text-muted-foreground">Biometric Linked</span>
+                  <span className="text-foreground font-black">Active</span>
                 </div>
               </div>
-              <Button variant="outline" className="w-full rounded-xl border-white/10 text-xs font-bold h-10">
-                View Ledger
+              <Button variant="outline" className="w-full rounded-2xl border-2 border-border font-black text-sm h-12">
+                Download Ledger
               </Button>
             </CardContent>
           </Card>
 
-          <Card className="bg-card/40 border-white/5 rounded-[32px] p-8 flex items-center gap-4 border-l-4 border-l-primary">
-            <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
-              <AlertCircle className="w-6 h-6 text-primary" />
+          <Card className="luxury-card p-10 flex items-center gap-6 border-l-8 border-l-primary">
+            <div className="w-16 h-16 rounded-[24px] bg-primary/10 flex items-center justify-center shrink-0">
+              <AlertCircle className="w-8 h-8 text-primary" />
             </div>
-            <div>
-              <p className="text-sm font-bold">Safety Inspection Due</p>
-              <p className="text-xs text-muted-foreground">Your mandatory 2-year safety check is pending. Schedule now.</p>
+            <div className="space-y-1">
+              <p className="text-lg font-black tracking-tight">Safety Protocol</p>
+              <p className="text-sm text-muted-foreground font-medium leading-tight">Your biennial safety certification is due. Schedule a boutique inspection.</p>
             </div>
           </Card>
         </div>
 
         {/* Order History */}
-        <Card className="lg:col-span-3 bg-card/40 border-white/5 rounded-[32px] overflow-hidden">
-          <CardHeader className="px-10 py-8 flex flex-row items-center justify-between border-b border-white/5">
-            <CardTitle className="text-xl">Purchase History</CardTitle>
-            <Button variant="ghost" className="text-primary font-bold hover:bg-primary/5">Download Statement</Button>
+        <Card className="lg:col-span-3 luxury-card overflow-hidden">
+          <CardHeader className="px-12 py-10 flex flex-col md:flex-row items-center justify-between border-b border-border">
+            <CardTitle className="text-3xl font-extrabold">Reservation Archive</CardTitle>
+            <Button variant="ghost" className="text-primary font-black uppercase tracking-widest text-xs hover:bg-primary/5">Export Statement</Button>
           </CardHeader>
           <CardContent className="p-0">
             <div className="overflow-x-auto">
               <table className="w-full text-left">
                 <thead>
-                  <tr className="border-b border-white/5 text-[10px] text-muted-foreground font-bold uppercase tracking-[0.2em]">
-                    <th className="py-6 px-10">Order Reference</th>
-                    <th className="py-6 px-10">Date</th>
-                    <th className="py-6 px-10">Status</th>
-                    <th className="py-6 px-10">Category</th>
-                    <th className="py-6 px-10">Amount</th>
-                    <th className="py-6 px-10 text-right">Invoice</th>
+                  <tr className="bg-muted/30 text-[11px] text-muted-foreground font-black uppercase tracking-[0.3em]">
+                    <th className="py-8 px-12">Serial Ref</th>
+                    <th className="py-8 px-12">Date</th>
+                    <th className="py-8 px-12">Status</th>
+                    <th className="py-8 px-12">Specification</th>
+                    <th className="py-8 px-12">Value</th>
+                    <th className="py-8 px-12 text-right">Documents</th>
                   </tr>
                 </thead>
                 <tbody className="text-sm">
                   {RECENT_ORDERS.map((order) => (
-                    <tr key={order.id} className="border-b border-white/5 last:border-0 hover:bg-white/[0.02] transition-colors">
-                      <td className="py-6 px-10 font-code font-bold text-white">{order.id}</td>
-                      <td className="py-6 px-10 text-muted-foreground">{order.date}</td>
-                      <td className="py-6 px-10">
-                        <Badge variant="outline" className="rounded-full px-3 py-1 border-success/30 text-success bg-success/5 text-[10px] font-bold uppercase tracking-widest">
+                    <tr key={order.id} className="border-b border-border last:border-0 hover:bg-muted/20 transition-all duration-300">
+                      <td className="py-8 px-12 font-code font-black text-foreground">{order.id}</td>
+                      <td className="py-8 px-12 text-muted-foreground font-bold">{order.date}</td>
+                      <td className="py-8 px-12">
+                        <Badge variant="outline" className="rounded-full px-4 py-1.5 border-success/30 text-success bg-success/5 text-[10px] font-black uppercase tracking-[0.2em]">
                           {order.status}
                         </Badge>
                       </td>
-                      <td className="py-6 px-10 text-white font-medium">{order.type} Domestic</td>
-                      <td className="py-6 px-10 text-white font-code font-bold text-lg">{order.price}</td>
-                      <td className="py-6 px-10 text-right">
-                        <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
-                          <Download className="w-4 h-4" />
+                      <td className="py-8 px-12 text-foreground font-extrabold">{order.type} Luxe</td>
+                      <td className="py-8 px-12 text-foreground font-code font-black text-xl">{order.price}</td>
+                      <td className="py-8 px-12 text-right">
+                        <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary transition-colors">
+                          <Download className="w-5 h-5" />
                         </Button>
                       </td>
                     </tr>

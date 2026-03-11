@@ -4,28 +4,28 @@
 
 @layer base {
   :root {
-    --background: 226 42% 9%;
-    --foreground: 210 20% 98%;
-    --card: 226 35% 13%;
-    --card-foreground: 210 20% 98%;
-    --popover: 226 42% 9%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 18 100% 50%;
+    --background: 0 0% 100%;
+    --foreground: 24 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 10% 10%;
+    --primary: 24 100% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 226 35% 18%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 226 20% 20%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 18 100% 50%;
+    --secondary: 24 100% 97%;
+    --secondary-foreground: 24 100% 40%;
+    --muted: 24 10% 96%;
+    --muted-foreground: 24 10% 40%;
+    --accent: 24 100% 50%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 226 25% 18%;
-    --input: 226 25% 18%;
-    --ring: 18 100% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 24 15% 90%;
+    --input: 24 15% 90%;
+    --ring: 24 100% 50%;
     --success: 162 100% 45%;
     --warning: 42 100% 50%;
-    --radius: 1rem;
+    --radius: 1.5rem;
   }
 }
 
@@ -34,10 +34,10 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased selection:bg-primary/30;
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary/20;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-headline font-bold tracking-tight text-white;
+    @apply font-headline font-bold tracking-tight text-foreground;
   }
 }
 
@@ -55,11 +55,15 @@
 }
 
 .glass-panel {
-  @apply bg-card/50 backdrop-blur-xl border border-white/5;
+  @apply bg-white/70 backdrop-blur-xl border border-black/5 shadow-xl;
+}
+
+.luxury-card {
+  @apply bg-white border border-border shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] transition-all duration-500 rounded-[32px];
 }
 
 .gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-white/60;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-orange-600;
 }
 
 .price-mono {
@@ -73,5 +77,5 @@
   @apply bg-background;
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+  @apply bg-primary/10 rounded-full hover:bg-primary/20 transition-colors;
 }

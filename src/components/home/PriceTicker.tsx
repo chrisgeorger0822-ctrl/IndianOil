@@ -20,21 +20,21 @@ export function PriceTicker() {
     setMounted(true);
   }, []);
 
-  if (!mounted) return <div className="h-12 bg-card border-b border-white/5" />;
+  if (!mounted) return <div className="h-14 bg-white border-b border-border" />;
 
   return (
-    <div className="w-full bg-card border-b border-white/5 overflow-hidden h-12 flex items-center relative z-20 group">
-      <div className="bg-primary px-6 h-full flex items-center z-10 shrink-0 font-bold text-white text-[10px] uppercase tracking-[0.2em] border-r border-white/10 shadow-[4px_0_15px_rgba(0,0,0,0.5)]">
-        Live Index (14.2kg)
+    <div className="w-full bg-white border-b border-border overflow-hidden h-14 flex items-center relative z-20 group">
+      <div className="bg-foreground px-8 h-full flex items-center z-10 shrink-0 font-extrabold text-white text-[11px] uppercase tracking-[0.3em] border-r border-border shadow-[10px_0_30px_rgba(0,0,0,0.05)]">
+        Live Index <span className="text-primary ml-2">14.2kg</span>
       </div>
       <div className="flex animate-ticker whitespace-nowrap items-center">
         {[...MOCK_PRICES, ...MOCK_PRICES].map((item, idx) => (
-          <div key={idx} className="flex items-center gap-3 px-10 border-r border-white/5 last:border-0 group-hover:bg-white/[0.02] transition-colors h-full">
-            <span className="font-bold text-white text-xs uppercase tracking-widest">{item.city}</span>
-            <span className="font-code text-sm text-white/80 font-bold">₹{item.price}</span>
-            <span className={`flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${
-              item.trend === 'up' ? 'text-destructive bg-destructive/10' : 
-              item.trend === 'down' ? 'text-success bg-success/10' : 'text-muted-foreground bg-white/5'
+          <div key={idx} className="flex items-center gap-4 px-12 border-r border-border/50 group-hover:bg-muted/30 transition-colors h-full">
+            <span className="font-extrabold text-foreground text-xs uppercase tracking-widest">{item.city}</span>
+            <span className="font-code text-base text-foreground/80 font-bold">₹{item.price}</span>
+            <span className={`flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full ${
+              item.trend === 'up' ? 'text-destructive bg-destructive/5' : 
+              item.trend === 'down' ? 'text-success bg-success/5' : 'text-muted-foreground bg-muted'
             }`}>
               {item.change !== '0.00' ? (item.trend === 'up' ? '▲' : '▼') : '•'} {item.change}
             </span>
@@ -42,7 +42,7 @@ export function PriceTicker() {
         ))}
       </div>
       {/* Visual Fade effect at ends */}
-      <div className="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-card to-transparent pointer-events-none z-10" />
+      <div className="absolute right-0 top-0 h-full w-32 bg-gradient-to-l from-white to-transparent pointer-events-none z-10" />
     </div>
   );
 }

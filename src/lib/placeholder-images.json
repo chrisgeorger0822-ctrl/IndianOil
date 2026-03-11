@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Abstract energy flame background",
+      "imageUrl": "https://picsum.photos/seed/flame-energy/1200/600",
+      "imageHint": "energy fire"
+    },
+    {
+      "id": "cylinder-14kg",
+      "description": "Standard 14.2kg LPG cylinder",
+      "imageUrl": "https://picsum.photos/seed/cylinder-1/400/400",
+      "imageHint": "gas cylinder"
+    },
+    {
+      "id": "delivery-truck",
+      "description": "LPG delivery truck on the road",
+      "imageUrl": "https://picsum.photos/seed/delivery-lpg/800/400",
+      "imageHint": "delivery truck"
+    }
+  ]
 }

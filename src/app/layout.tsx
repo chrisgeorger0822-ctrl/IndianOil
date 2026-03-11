@@ -4,8 +4,8 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
-  title: 'FlameLink | Luxury LPG Services',
-  description: 'A premium LPG services portal with real-time tracking, booking, and price monitoring.',
+  title: 'IndianOil | The Energy Of India',
+  description: 'Book your Indane LPG cylinder, track delivery, and check latest gas prices online.',
 };
 
 export default function RootLayout({

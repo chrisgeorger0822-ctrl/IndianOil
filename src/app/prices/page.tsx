@@ -28,33 +28,32 @@ export default function PricesPage() {
   );
 
   return (
-    <div className="container mx-auto px-4 py-12 space-y-12">
+    <div className="container mx-auto px-4 py-16 space-y-12">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div className="space-y-4">
-          <h1 className="text-4xl font-bold">LPG Price Dashboard</h1>
-          <p className="text-steel max-w-xl">
-            Real-time price updates for all major Indian cities. Subscribe to alerts to get notified when prices drop in your area.
+        <div className="space-y-2">
+          <h1 className="text-4xl font-extrabold tracking-tight">Gas Prices Today</h1>
+          <p className="text-muted-foreground text-lg max-w-xl">
+            Check the latest LPG prices in your city. Prices are updated daily based on government rates.
           </p>
         </div>
-        <Button className="bg-primary hover:bg-secondary flex items-center gap-2">
-          <Bell className="w-4 h-4" /> Subscribe to Alerts
+        <Button className="bg-primary hover:bg-primary/90 flex items-center gap-2 h-12 px-6 rounded-xl font-bold shadow-lg shadow-primary/20">
+          <Bell className="w-4 h-4" /> Get Price Alerts
         </Button>
       </div>
 
-      <div className="flex flex-col md:flex-row gap-6 items-center justify-between p-6 bg-card rounded-2xl border border-white/5">
+      <div className="flex flex-col md:flex-row gap-6 items-center justify-between p-6 bg-white rounded-2xl border border-border shadow-md">
         <Tabs defaultValue="14.2kg" onValueChange={setCylinderType} className="w-full md:w-auto">
-          <TabsList className="bg-background border border-white/5">
-            <TabsTrigger value="5kg">5 kg</TabsTrigger>
-            <TabsTrigger value="14.2kg">14.2 kg</TabsTrigger>
-            <TabsTrigger value="19kg">19 kg</TabsTrigger>
-            <TabsTrigger value="47.5kg">47.5 kg</TabsTrigger>
+          <TabsList className="bg-muted border border-border p-1 h-12 rounded-xl">
+            <TabsTrigger value="5kg" className="rounded-lg px-6 font-bold">5 kg</TabsTrigger>
+            <TabsTrigger value="14.2kg" className="rounded-lg px-6 font-bold">14.2 kg</TabsTrigger>
+            <TabsTrigger value="19kg" className="rounded-lg px-6 font-bold">19 kg</TabsTrigger>
           </TabsList>
         </Tabs>
         <div className="relative w-full md:w-80">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-steel" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
           <Input 
-            placeholder="Search city or state..." 
-            className="pl-10 bg-background border-white/5"
+            placeholder="Search your city..." 
+            className="pl-12 h-12 bg-muted/30 border-none rounded-xl focus:ring-primary/20 font-medium"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -63,34 +62,34 @@ export default function PricesPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {filteredCities.map((city) => (
-          <Card key={city.name} className="bg-card border-white/5 hover:border-primary/50 transition-all cursor-pointer group">
-            <CardHeader className="pb-2">
+          <Card key={city.name} className="bg-white border-border hover:border-primary/40 hover:shadow-xl transition-all cursor-pointer group rounded-[24px]">
+            <CardHeader className="pb-4">
               <div className="flex justify-between items-start">
-                <div>
-                  <CardTitle className="text-xl group-hover:text-primary transition-colors">{city.name}</CardTitle>
-                  <p className="text-xs text-steel font-medium">{city.state}</p>
+                <div className="space-y-0.5">
+                  <CardTitle className="text-xl font-bold group-hover:text-primary transition-colors">{city.name}</CardTitle>
+                  <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">{city.state}</p>
                 </div>
-                <div className={`p-2 rounded-lg ${
-                  city.trend === 'up' ? 'bg-destructive/10 text-destructive' : 
-                  city.trend === 'down' ? 'bg-success/10 text-success' : 'bg-steel/10 text-steel'
+                <div className={`p-2 rounded-xl ${
+                  city.trend === 'up' ? 'bg-destructive/5 text-destructive' : 
+                  city.trend === 'down' ? 'bg-success/5 text-success' : 'bg-muted text-muted-foreground'
                 }`}>
                   {city.trend === 'up' ? <TrendingUp className="w-4 h-4" /> : 
                    city.trend === 'down' ? <TrendingDown className="w-4 h-4" /> : 
-                   <span className="text-xs">---</span>}
+                   <span className="text-xs">--</span>}
                 </div>
               </div>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-1">
-                <span className="text-3xl font-code font-bold text-white">₹{city.price.toFixed(2)}</span>
-                <div className="flex items-center gap-2 text-xs">
-                  <span className={city.trend === 'up' ? 'text-destructive' : city.trend === 'down' ? 'text-success' : 'text-steel'}>
+                <span className="text-3xl font-code font-bold text-foreground">₹{city.price.toFixed(2)}</span>
+                <div className="flex items-center gap-2 text-xs font-bold">
+                  <span className={city.trend === 'up' ? 'text-destructive' : city.trend === 'down' ? 'text-success' : 'text-muted-foreground'}>
                     {city.change > 0 ? '+' : ''}{city.change.toFixed(2)}
                   </span>
-                  <span className="text-steel/50">vs last month</span>
+                  <span className="text-muted-foreground/60 font-medium">from last month</span>
                 </div>
               </div>
-              <div className="flex items-center gap-1.5 text-[10px] text-steel uppercase tracking-wider font-bold pt-4 border-t border-white/5">
+              <div className="flex items-center gap-2 text-[10px] text-muted-foreground uppercase font-bold pt-4 border-t border-border/50">
                 <Clock className="w-3 h-3" /> Updated {city.updated}
               </div>
             </CardContent>
@@ -98,37 +97,15 @@ export default function PricesPage() {
         ))}
       </div>
 
-      <div className="p-8 rounded-2xl bg-gradient-to-r from-background to-card border border-white/5 h-[400px] flex items-center justify-center">
-        <div className="text-center space-y-4">
-          <BarChart3 className="w-16 h-16 text-primary mx-auto opacity-50" />
-          <h3 className="text-xl font-bold">Price Analytics Coming Soon</h3>
-          <p className="text-steel max-w-sm mx-auto">
-            Interactive charts and historic price analysis for all cities will be available in the next update.
-          </p>
+      <div className="p-12 rounded-[40px] bg-gradient-to-br from-white to-muted border border-border flex flex-col items-center justify-center text-center space-y-4 shadow-sm">
+        <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-2">
+          <TrendingUp className="w-8 h-8 text-primary" />
         </div>
+        <h3 className="text-2xl font-bold">Track Price Trends</h3>
+        <p className="text-muted-foreground max-w-md mx-auto font-medium">
+          See how gas prices have changed over the last 6 months. (Charts coming soon in our mobile app)
+        </p>
       </div>
     </div>
-  );
-}
-
-function BarChart3(props: any) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M3 3v18h18" />
-      <path d="M18 17V9" />
-      <path d="M13 17V5" />
-      <path d="M8 17v-3" />
-    </svg>
   );
 }
